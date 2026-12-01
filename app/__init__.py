@@ -21,23 +21,15 @@ def create_app(config_class):
 
     app = Flask(__name__, static_url_path=f"{application_path_prefix}/static")
     app.config.from_object(config_class)
+
     proxy_depth = app.config["PROXY_DEPTH"]
     if proxy_depth:
         app.wsgi_app = ProxyFix(
             app.wsgi_app,
             x_proto=proxy_depth,
             x_host=proxy_depth,
+            x_for=proxy_depth
         )
-
-    @app.before_request
-    def log_request_headers():
-        if not request.path.startswith("/healthcheck"):
-            app.logger.debug("==============================")
-            app.logger.debug(f"Request path:    {request.path}")
-            app.logger.debug(f"Proxy depth:     {proxy_depth}")
-            app.logger.debug(
-                f"Request headers:  {[header for header in request.headers if header[0].lower().startswith('x-forwarded-')]}"
-            )
 
     gunicorn_error_logger = logging.getLogger("gunicorn.error")
     app.logger.handlers.extend(gunicorn_error_logger.handlers)
@@ -102,6 +94,7 @@ def create_app(config_class):
                 "CONTAINER_IMAGE": app.config.get("CONTAINER_IMAGE"),
                 "BUILD_VERSION": app.config.get("BUILD_VERSION"),
                 "TNA_FRONTEND_VERSION": app.config.get("TNA_FRONTEND_VERSION"),
+                "TNA_FRONTEND_JINJA_VERSION": app.config["TNA_FRONTEND_JINJA_VERSION"],
                 "COOKIE_DOMAIN": app.config.get("COOKIE_DOMAIN"),
                 "GA4_ID": app.config.get("GA4_ID"),
             },
