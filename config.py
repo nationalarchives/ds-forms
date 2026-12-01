@@ -1,7 +1,7 @@
 import json
 import os
-from typing import ClassVar
 import tomllib
+from typing import ClassVar
 
 from flask import current_app
 from redis import Redis
