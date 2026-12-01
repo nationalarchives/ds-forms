@@ -10,20 +10,20 @@
     "test:playwright:ui": "npx playwright install && npx playwright test --ui"
   },
   "dependencies": {
-    "@nationalarchives/frontend": "1.6.3",
+    "@nationalarchives/frontend": "1.7.0",
     "altcha": "^3.0.0"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.10.2",
-    "@babel/core": "^7.22.11",
-    "@babel/preset-env": "^7.22.10",
+    "@babel/core": "^8.0.0",
+    "@babel/preset-env": "^8.0.0",
     "@estruyf/github-actions-reporter": "^1.10.0",
     "@playwright/test": "^1.54.2",
     "babel-loader": "^10.0.0",
-    "html-validate": "^10.0.0",
+    "html-validate": "^11.0.0",
     "sass": "^1.69.4",
     "terser-webpack-plugin": "^5.3.10",
     "webpack": "^5.88.2",
-    "webpack-cli": "^6.0.1"
+    "webpack-cli": "^7.0.0"
   }
 }
