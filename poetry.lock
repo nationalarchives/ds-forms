@@ -961,6 +961,17 @@ files = [
 windows-terminal = ["colorama (>=0.4.6)"]
 
 [[package]]
+name = "pyicu"
+version = "2.17"
+description = "Python extension wrapping the ICU C++ API"
+optional = false
+python-versions = "*"
+groups = ["main"]
+files = [
+    {file = "pyicu-2.17.tar.gz", hash = "sha256:6138b95ac9592fa3983bf489e0c625e8fcfffd0c562a36a08269cecc4ffb48be"},
+]
+
+[[package]]
 name = "pytest"
 version = "8.4.2"
 description = "pytest: simple powerful testing with Python"
@@ -1408,4 +1419,4 @@ email = ["email-validator (>=2.0)"]
 [metadata]
 lock-version = "2.1"
 python-versions = "^3.13"
-content-hash = "af9d92c3cbb8318eb59c7ed603ffde0078e6ea1cf937b19dcd510ffd499e5e66"
+content-hash = "76911140870c744d822bcf4efa6cba12b5cf026cdc804ace84db7ace253bc67f"
