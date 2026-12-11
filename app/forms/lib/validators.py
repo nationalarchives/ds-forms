@@ -132,7 +132,9 @@ class UKPostcode:
         try:
             if not field.data:
                 raise ValidationError(message)
-            postcode = field.data.strip().replace(" ", "")
+            postcode = field.data.strip()
+            print(field.data)
+            print(postcode)
             if not re.match(
                 r"^([Gg][Ii][Rr] 0[Aa]{2})|((([A-Za-z][0-9]{1,2})|(([A-Za-z][A-Ha-hJ-Yj-y][0-9]{1,2})|(([A-Za-z][0-9][A-Za-z])|([A-Za-z][A-Ha-hJ-Yj-y][0-9]?[A-Za-z])))) ?[0-9][A-Za-z]{2})$",
                 postcode,
@@ -161,6 +163,8 @@ class RecordIAID:
             if not field.data:
                 raise ValidationError(message)
             iaid = field.data.strip()
+            if not iaid:
+                raise ValidationError(message)
             if not is_iaid_valid(iaid):
                 raise ValueError(message)
         except ValueError as exc:
