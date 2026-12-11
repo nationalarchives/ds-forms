@@ -9,11 +9,20 @@ ENV CONTAINER_IMAGE="$CONTAINER_IMAGE"
 ARG BUILD_VERSION
 ENV BUILD_VERSION="$BUILD_VERSION"
 
+# Install ICU library for word counting with BreakIterator
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends python3-icu pkg-config=1.8.1-4 libicu-dev=76.1-4 g++=4:14.2.0-1 build-essential=12.12
+
 # Copy in the application code
 COPY --chown=app . .
 
 # Install dependencies
 RUN tna-build
+
+# Remove build dependencies and clean up apt cache after installing ICU library
+RUN apt-get remove -y --purge pkg-config libicu-dev g++ build-essential && \
+    apt-get autoremove -y && \
+    rm -rf /var/lib/apt/lists/*
 
 # Copy in the static assets from TNA Frontend
 RUN mkdir /app/app/static/assets; \

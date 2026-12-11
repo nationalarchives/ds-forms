@@ -140,7 +140,7 @@ class CatalogueIssueInputRenderingTestCase(unittest.TestCase):
             "csrf_token": csrf_token.group(1),
         }
         data.update(overrides)
-        with patch("app.lib.validators.is_iaid_valid", return_value=False):
+        with patch("app.lib.records_api.is_iaid_valid", return_value=False):
             return self.client.post("/catalogue/report-an-issue/", data=data)
 
     def test_xss_input_is_escaped_when_form_is_redisplayed(self):
