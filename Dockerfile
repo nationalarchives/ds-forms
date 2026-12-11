@@ -11,7 +11,7 @@ ENV BUILD_VERSION="$BUILD_VERSION"
 
 # Install ICU library for word counting with BreakIterator
 RUN apt-get update && \
-    apt-get install -y --no-install-recommends python3-icu=2.14-1+b4 pkg-config=1.8.1-4 libicu-dev=76.1-4 g++=4:14.2.0-1 build-essential=12.12
+    apt-get install -y --no-install-recommends python3-icu pkg-config=1.8.1-4 libicu-dev=76.1-4 g++=4:14.2.0-1 build-essential=12.12
 
 # Copy in the application code
 COPY --chown=app . .
