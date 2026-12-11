@@ -133,8 +133,7 @@ class UKPostcode:
             if not field.data:
                 raise ValidationError(message)
             postcode = field.data.strip()
-            print(field.data)
-            print(postcode)
+            # https://assets.publishing.service.gov.uk/media/5a7f3ff4ed915d74e33f5438/Bulk_Data_Transfer_-_additional_validation_valid_from_12_November_2015.pdf?googsrc=ai-uk
             if not re.match(
                 r"^([Gg][Ii][Rr] 0[Aa]{2})|((([A-Za-z][0-9]{1,2})|(([A-Za-z][A-Ha-hJ-Yj-y][0-9]{1,2})|(([A-Za-z][0-9][A-Za-z])|([A-Za-z][A-Ha-hJ-Yj-y][0-9]?[A-Za-z])))) ?[0-9][A-Za-z]{2})$",
                 postcode,
