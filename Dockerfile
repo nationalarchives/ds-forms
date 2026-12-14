@@ -17,7 +17,7 @@ RUN apt-get update && \
 USER "${USER_UID}:${USER_GID}"
 
 # Copy in the application code
-COPY --chown="${USER_UID}:${USER_GID}" . .
+COPY . .
 
 # Install dependencies
 RUN tna-build
