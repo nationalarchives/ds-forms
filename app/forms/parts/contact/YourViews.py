@@ -16,7 +16,7 @@ from wtforms import (
 )
 from wtforms.validators import DataRequired, Email, Length, Optional
 
-from app.forms.validators.Characters import Characters
+from app.forms.lib.validators import Words
 
 
 class YourDetailsFields(FlaskForm):
@@ -76,7 +76,7 @@ class YourViews(FlaskForm):
         validators=[
             DataRequired(message="Enter details of your enquiry"),
             # Limit the enquiry to a maximum of 1000 logical characters
-            Characters(max=1000, message="Enquiry must be {max:,} characters or fewer"),
+            Words(max=1000, message="Enquiry must be {max:,} words or fewer"),
             # Limit the enquiry to a maximum of 100000 raw characters to account for multi-byte characters
             Length(
                 max=100000,
@@ -86,7 +86,7 @@ class YourViews(FlaskForm):
         widget=TnaTextareaWidget(),
         render_kw={
             "headingSize": "m",
-            "characterCount": {"max": 1000, "countType": "characters"},
+            "characterCount": {"max": 1000, "countType": "words"},
         },
     )
 

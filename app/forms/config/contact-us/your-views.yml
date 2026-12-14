@@ -17,7 +17,7 @@ startingPage:
     description: Use this form to send us your compliments, suggestions, comments, and complaints about any of our services, including our website and online resources.
     body: |
       <p>We hope you find your visit to The National Archives building and website productive and enjoyable. We are committed to providing you with the highest possible standard of service.</p>
-      <p>Use this form to send us your compliments, suggestions, comments, and complaints about any of our services, including our website and online resources.</p>
+      <p>For more details about our process please see our <a href="/contact-us/complaints-procedure/">comments and complaints procedure</a>. This page also details other ways to contact us.</p>
     beforeSubmit: |
       <p>
         <small>The National Archives only records personal information, including email addresses, for the purposes provided. We will not share your details with third parties. For more information read our <a href="/terms-and-conditions/privacy-notice/">privacy policy</a>.</small>

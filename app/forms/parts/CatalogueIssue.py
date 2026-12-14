@@ -8,7 +8,7 @@ from tna_frontend_jinja.wtforms import (
 from wtforms import EmailField, FormField, StringField, TextAreaField
 from wtforms.validators import DataRequired, Email, Length, Optional
 
-from app.lib.validators import RecordIAID
+from app.forms.lib.validators import RecordIAID
 
 
 class IssueDetailFields(FlaskForm):

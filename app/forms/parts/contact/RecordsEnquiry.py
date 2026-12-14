@@ -16,7 +16,7 @@ from wtforms import (
 )
 from wtforms.validators import DataRequired, Email, Length, Optional
 
-from app.forms.validators.Characters import Characters
+from app.forms.lib.validators import Characters
 from app.lib.constants import COUNTRIES
 
 
