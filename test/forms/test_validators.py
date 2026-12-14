@@ -1,6 +1,7 @@
 import unittest
 from unittest.mock import patch
 
+from flask import Flask
 from wtforms import ValidationError
 
 from app.forms.lib.validators import Characters, RecordIAID, UKPostcode, Words
@@ -132,6 +133,38 @@ class WordsTestCase(unittest.TestCase):
             Words(min=1, locale="cy")(None, FakeField("Un"))
         locale.assert_called_once_with("cy")
         self.assertEqual(break_iterator.text, "Un")
+
+    def test_auto_detects_locale_from_accept_language(self):
+        break_iterator = FakeWordBreakIterator(1)
+        break_iterator_type = type(
+            "BreakIterator", (), {"createWordInstance": lambda locale: break_iterator}
+        )
+        app = Flask(__name__)
+        with (
+            app.test_request_context(
+                "/", headers={"Accept-Language": "cy-GB,cy;q=0.9,en;q=0.8"}
+            ),
+            patch("app.forms.lib.validators.BreakIterator", break_iterator_type),
+            patch("app.forms.lib.validators.Locale", return_value="cy") as locale,
+        ):
+            Words(min=1)(None, FakeField("Un"))
+
+        locale.assert_called_once_with("cy")
+
+    def test_defaults_to_english_without_locale_information(self):
+        break_iterator = FakeWordBreakIterator(1)
+        break_iterator_type = type(
+            "BreakIterator", (), {"createWordInstance": lambda locale: break_iterator}
+        )
+        app = Flask(__name__)
+        with (
+            app.test_request_context("/"),
+            patch("app.forms.lib.validators.BreakIterator", break_iterator_type),
+            patch("app.forms.lib.validators.Locale", return_value="en") as locale,
+        ):
+            Words(min=1)(None, FakeField("One"))
+
+        locale.assert_called_once_with("en")
 
 
 class UKPostcodeTestCase(unittest.TestCase):

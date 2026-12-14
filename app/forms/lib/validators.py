@@ -1,6 +1,7 @@
 import re
 
 import grapheme
+from flask import has_request_context, request
 from icu import BreakIterator, Locale
 from wtforms import ValidationError
 
@@ -67,7 +68,7 @@ class Words:
         Error message to raise in case of a validation error.
     """
 
-    def __init__(self, min=-1, max=-1, message=None, locale="en"):
+    def __init__(self, min=-1, max=-1, message=None, locale=None):
         assert min != -1 or max != -1, (
             "At least one of `min` or `max` must be specified."
         )
@@ -77,9 +78,33 @@ class Words:
         self.message = message
         self.locale = locale
 
+    def _get_locale(self, form, field):
+        if self.locale:
+            return self.locale
+
+        field_locale = getattr(field, "locale", None)
+        if field_locale:
+            return field_locale
+
+        form_locale = getattr(form, "locale", None)
+        if form_locale:
+            return form_locale
+
+        locales = getattr(getattr(field, "meta", None), "locales", None)
+        if locales and isinstance(locales, (list, tuple)):
+            return locales[0]
+
+        if has_request_context():
+            accept_languages = request.accept_languages
+            if accept_languages:
+                return next(iter(accept_languages))[0].split("-", 1)[0].lower()
+
+        return "en"
+
     def __call__(self, form, field):
         data = field.data or ""
-        bi = BreakIterator.createWordInstance(Locale(self.locale))
+        locale = self._get_locale(form, field)
+        bi = BreakIterator.createWordInstance(Locale(locale))
         bi.setText(data)
         length = sum(1 for _ in bi if 100 <= bi.getRuleStatus() < 500)
 

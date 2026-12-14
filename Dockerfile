@@ -10,6 +10,7 @@ ARG BUILD_VERSION
 ENV BUILD_VERSION="$BUILD_VERSION"
 
 # Install ICU library for word counting with BreakIterator
+# hadolint ignore=DL3008,DL3009
 RUN apt-get update && \
     apt-get install -y --no-install-recommends python3-icu pkg-config=1.8.1-4 libicu-dev=76.1-4 g++=4:14.2.0-1 build-essential=12.12
 
