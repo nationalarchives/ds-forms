@@ -63,5 +63,20 @@ test("complete", async ({ page }) => {
 
   await page.goto("http://localhost:65512");
   await page.waitForTimeout(1000);
-  await expect(page.locator("#content")).toHaveText(/\? FOI DIRECT GENAA/);
+  await expect(page.locator("#content")).toHaveText(
+    /Subject: \? FOI DIRECT GENAA/,
+  );
+  await expect(page.locator("#content")).toHaveText(
+    /From: noreply@nationalarchives.gov.uk/,
+  );
+  await expect(page.locator("#content")).toHaveText(
+    /To: webmaster@nationalarchives.gov.uk/,
+  );
+  await expect(page.locator("#content")).toHaveText(
+    /Subject: Enquiry Received - The National Archives/,
+  );
+  await expect(page.locator("#content")).toHaveText(
+    /From: noreply@nationalarchives.gov.uk/,
+  );
+  await expect(page.locator("#content")).toHaveText(/To: test@example.com/);
 });
