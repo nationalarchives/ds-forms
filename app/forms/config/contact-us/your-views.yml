@@ -14,10 +14,16 @@ startingPage:
           href: /
         - text: Contact us
           href: /contact-us/
-    description: Use this form to send us your compliments, suggestions, comments, and complaints about any of our services, including our website and online resources.
+    description: Use this form to send us your compliments, suggestions, comments, and complaints about any of our services. You can also contact us about the accessibility of our collection and services.
     body: |
       <p>We hope you find your visit to The National Archives building and website productive and enjoyable. We are committed to providing you with the highest possible standard of service.</p>
-      <p>For more details about our process please see our <a href="/contact-us/complaints-procedure/">comments and complaints procedure</a>. This page also details other ways to contact us.</p>
+      <p>The following information will help us respond to your comment or complaint:</p>
+      <ul class="tna-ul">
+        <li>Where relevant, please include any order numbers, enquiry references or case numbers given to you from The National Archives</li> 
+        <li>If your comment or complaint relates to a visit, please provide dates and locations, and staff names where relevant</li>
+        <li>If citing legislation, please provide the title, year and section, do not quote text from legislation.</li>
+      </ul>
+      <p>Read our full <a href="https://www.nationalarchives.gov.uk/about-us/how-we-work/plans-policies-performance-and-projects/our-policies/handling-comments-and-complaints-policy/#heading-5-how-to-comment-or-complain-c265bcdd-9d59-4998-a315-c0512d6c547b">handling comments and complaints policy</a>.</p>
     beforeSubmit: |
       <p>
         <small>The National Archives only records personal information, including email addresses, for the purposes provided. We will not share your details with third parties. For more information read our <a href="/terms-and-conditions/privacy-notice/">privacy policy</a>.</small>
