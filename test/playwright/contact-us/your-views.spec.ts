@@ -25,7 +25,6 @@ test("validate HTML and check accessibility", async ({ page }) => {
 test("empty data", async ({ page }) => {
   await page.goto("/contact-us/your-views/");
 
-  await page.waitForTimeout(3000);
   await page.getByRole("button", { name: "Submit" }).click();
   await expect(page.locator("main")).toHaveText(/There is a problem/);
   await expect(page.locator("main")).toHaveText(errors.emptyName);
@@ -41,7 +40,6 @@ test("empty data", async ({ page }) => {
 test("invalid data", async ({ page }) => {
   await page.goto("/contact-us/your-views/");
 
-  await page.waitForTimeout(3000);
   await page.getByLabel("Name").fill(longString(1001));
   await page.getByLabel("Email").fill("foobar");
   await page.getByLabel("Your enquiry").fill(longString(100001));
@@ -56,7 +54,6 @@ test("invalid data", async ({ page }) => {
   await expect(page.locator("main")).toHaveText(errors.enquiryTooLong);
   await expect(page.locator("main")).toHaveText(errors.additionalTooLong);
 
-  await page.waitForTimeout(3000);
   await page.getByLabel("Email").fill(longString(1001));
   await page.getByRole("button", { name: "Submit" }).click();
   await expect(page.locator("main")).toHaveText(errors.emailTooLong);
@@ -65,7 +62,6 @@ test("invalid data", async ({ page }) => {
 test("complete", async ({ page }) => {
   await page.goto("/contact-us/your-views/");
 
-  await page.waitForTimeout(3000);
   await page.getByLabel("Name").fill("Joe Bloggs");
   await page.getByLabel("Email").fill("test@example.com");
   await page.getByLabel("Suggestion or comment").check();
@@ -78,11 +74,9 @@ test("complete", async ({ page }) => {
     page.getByRole("link", { name: "Contact us again" }),
   ).toBeVisible();
 
-  await page.waitForTimeout(3000);
   await page.goto("/contact-us/your-views/");
   await expect(page).toHaveURL(/\/contact-us\/your-views\/complete\//);
 
-  await page.waitForTimeout(3000);
   await page.getByRole("link", { name: "Contact us again" }).click();
   await expect(page).toHaveURL(/\/contact-us\/your-views\//);
   await expect(page.locator("main")).not.toHaveText(/Your form was submitted/);

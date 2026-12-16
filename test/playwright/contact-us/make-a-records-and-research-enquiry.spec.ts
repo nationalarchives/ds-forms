@@ -26,7 +26,6 @@ test("validate HTML and check accessibility", async ({ page }) => {
 test("empty data", async ({ page }) => {
   await page.goto("/contact-us/make-a-records-and-research-enquiry/");
 
-  await page.waitForTimeout(3000);
   await page.getByRole("button", { name: "Submit" }).click();
   await expect(page.locator("main")).toHaveText(/There is a problem/);
   await expect(page.locator("main")).toHaveText(errors.emptyFirstName);
@@ -36,7 +35,6 @@ test("empty data", async ({ page }) => {
   // await expect(page.locator("main")).toHaveText(errors.altchaNotVerified);
   await checkAccessibility(page);
 
-  await page.waitForTimeout(3000);
   await page.goto("/contact-us/make-a-records-and-research-enquiry/complete/");
   await expect(page).toHaveURL(
     /\/contact-us\/make-a-records-and-research-enquiry\//,
@@ -46,7 +44,6 @@ test("empty data", async ({ page }) => {
 test("invalid data", async ({ page }) => {
   await page.goto("/contact-us/make-a-records-and-research-enquiry/");
 
-  await page.waitForTimeout(3000);
   const name = longString(1001);
   await page.getByLabel("First name").fill(name);
   await page.getByLabel("Surname").fill(name);
@@ -58,7 +55,6 @@ test("invalid data", async ({ page }) => {
   await expect(page.locator("main")).toHaveText(errors.surnameTooLong);
   await expect(page.locator("main")).toHaveText(errors.invalidEmail);
 
-  await page.waitForTimeout(3000);
   await page.getByLabel("Email").fill(longString(1001));
   await page.getByRole("button", { name: "Submit" }).click();
   await expect(page.locator("main")).toHaveText(errors.emailTooLong);
@@ -67,7 +63,6 @@ test("invalid data", async ({ page }) => {
 test("complete", async ({ page }) => {
   await page.goto("/contact-us/make-a-records-and-research-enquiry/");
 
-  await page.waitForTimeout(3000);
   await page.getByLabel("First name").fill("Joe");
   await page.getByLabel("Surname").fill("Bloggs");
   await page.getByLabel("Email").fill("test@example.com");
