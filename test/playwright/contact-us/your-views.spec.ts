@@ -49,9 +49,27 @@ test("complete", async ({ page }) => {
   await page.getByRole("button", { name: "Submit" }).click();
   await validateHtml(page, { "valid-id": ["error", { relaxed: true }] });
   await checkAccessibility(page);
-  await expect(page.locator("main")).toHaveText(/Your view was submitted/);
+  await expect(page.locator("main")).toHaveText(/Your form was submitted/);
+  await expect(
+    page.getByRole("link", { name: "Contact us again" }),
+  ).toBeVisible();
 
-  //   await page.goto("http://localhost:65512");
-  //   await page.waitForTimeout(1000);
-  //   await expect(page.locator("#content")).toHaveText(/\? FOI DIRECT GENAA/);
+  await page.goto("/contact-us/your-views/");
+  await expect(page).toHaveURL(/\/contact-us\/your-views\/complete\//);
+
+  await page.getByRole("link", { name: "Contact us again" }).click();
+  await expect(page).toHaveURL(/\/contact-us\/your-views\//);
+  await expect(page.locator("main")).not.toHaveText(/Your form was submitted/);
+
+  await page.goto("http://localhost:65512");
+  await page.waitForTimeout(1000);
+  await expect(page.locator("#content")).toHaveText(
+    /Subject: A view has been submitted/,
+  );
+  await expect(page.locator("#content")).toHaveText(
+    /From: noreply@nationalarchives.gov.uk/,
+  );
+  await expect(page.locator("#content")).toHaveText(
+    /To: webmaster@nationalarchives.gov.uk/,
+  );
 });
