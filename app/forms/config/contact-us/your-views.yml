@@ -37,21 +37,14 @@ finalPage:
   name: Thank you
   slug: complete
   content:
-    panelTitle: Your view was submitted
+    panelTitle: Your form was submitted
     body: |
       <p>Thank you for taking the time to share your views. We may contact you within the next 10 days if we need further information.</p>
-    submitAgainButtonText: Submit another view
+    submitAgainButtonText: Contact us again
   template: forms/final.html
   requires:
     - views
   resultHandlers:
-    - type: email
-      details:
-        process:
-          templateString: |
-            {{ data | tojson }}
-        send:
-          subject: A view has been submitted (JSON dump)
     - type: email
       details:
         process:
