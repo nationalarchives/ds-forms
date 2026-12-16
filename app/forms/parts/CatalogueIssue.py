@@ -10,6 +10,10 @@ from wtforms.validators import DataRequired, Email, Length, Optional
 
 from app.forms.lib.validators import RecordIAID
 
+MAX_FIELD_LENGTH = 1000
+MAX_EMAIL_LENGTH = 1000
+MAX_RECORD_IAID_LENGTH = 100
+
 
 class IssueDetailFields(FlaskForm):
     class Meta:
@@ -20,12 +24,12 @@ class IssueDetailFields(FlaskForm):
         validators=[
             DataRequired(message="Enter a description of the error"),
             Length(
-                max=1000,
-                message="Error description must be %(max)d characters or fewer",
+                max=MAX_FIELD_LENGTH,
+                message=f"Error description must be {MAX_FIELD_LENGTH:,} characters or fewer",
             ),
         ],
         widget=TnaTextareaWidget(),
-        render_kw={"headingSize": "xs", "characterCount": {"max": 1000}},
+        render_kw={"headingSize": "xs", "characterCount": {"max": MAX_FIELD_LENGTH}},
     )
 
     expected = TextAreaField(
@@ -33,12 +37,12 @@ class IssueDetailFields(FlaskForm):
         validators=[
             DataRequired(message="Enter the correct information"),
             Length(
-                max=1000,
-                message="Correct information must be %(max)d characters or fewer",
+                max=MAX_FIELD_LENGTH,
+                message=f"Correct information must be {MAX_FIELD_LENGTH:,} characters or fewer",
             ),
         ],
         widget=TnaTextareaWidget(),
-        render_kw={"headingSize": "xs", "characterCount": {"max": 1000}},
+        render_kw={"headingSize": "xs", "characterCount": {"max": MAX_FIELD_LENGTH}},
     )
 
     additional_information = TextAreaField(
@@ -46,12 +50,12 @@ class IssueDetailFields(FlaskForm):
         validators=[
             Optional(),
             Length(
-                max=1000,
-                message="Additional information must be %(max)d characters or fewer",
+                max=MAX_FIELD_LENGTH,
+                message=f"Additional information must be {MAX_FIELD_LENGTH:,} characters or fewer",
             ),
         ],
         widget=TnaTextareaWidget(),
-        render_kw={"headingSize": "xs", "characterCount": {"max": 1000}},
+        render_kw={"headingSize": "xs", "characterCount": {"max": MAX_FIELD_LENGTH}},
     )
 
 
@@ -63,7 +67,10 @@ class ReporterDetailsFields(FlaskForm):
         "Full name (optional)",
         validators=[
             Optional(),
-            Length(max=1000, message="Name must be %(max)d characters or fewer"),
+            Length(
+                max=MAX_FIELD_LENGTH,
+                message=f"Name must be {MAX_FIELD_LENGTH:,} characters or fewer",
+            ),
         ],
         widget=TnaTextInputWidget(),
         render_kw={"headingSize": "xs", "autocomplete": "name"},
@@ -73,7 +80,10 @@ class ReporterDetailsFields(FlaskForm):
         "Email address (optional)",
         validators=[
             Optional(),
-            Length(max=1000, message="Email must be %(max)d characters or fewer"),
+            Length(
+                max=MAX_EMAIL_LENGTH,
+                message=f"Email must be {MAX_EMAIL_LENGTH:,} characters or fewer",
+            ),
             Email(
                 message="Enter an email address in the correct format, like name@example.com"
             ),
@@ -90,8 +100,11 @@ class CatalogueIssue(FlaskForm):
         filters=[lambda x: x.strip() if isinstance(x, str) else x],
         validators=[
             DataRequired(message="Enter the record IAID"),
+            Length(
+                max=MAX_RECORD_IAID_LENGTH,
+                message=f"Record IAID must be {MAX_RECORD_IAID_LENGTH:,} characters or fewer",
+            ),
             RecordIAID(message="Enter a valid record IAID"),
-            Length(max=100, message="Record IAID must be %(max)d characters or fewer"),
         ],
         widget=TnaTextInputWidget(),
         render_kw={"headingSize": "l", "autocomplete": "off", "size": "m"},

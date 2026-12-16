@@ -18,26 +18,38 @@ from wtforms.validators import DataRequired, Email, Length, Optional
 
 from app.forms.lib.validators import Words
 
+MAX_NAME_LENGTH = 1000
+MAX_EMAIL_LENGTH = 1000
+MAX_ENQUIRY_WORDS = 1000
+MAX_ENQUIRY_LENGTH = 100_000
+MAX_REFERENCE_LENGTH = 100
+
 
 class YourDetailsFields(FlaskForm):
     class Meta:
         csrf = False
 
     name = StringField(
-        "Full name (optional)",
+        "Full name",
         validators=[
-            Optional(),
-            Length(max=1000, message="Full name must be %(max)d characters or fewer"),
+            DataRequired(message="Enter your full name"),
+            Length(
+                max=MAX_NAME_LENGTH,
+                message=f"Full name must be {MAX_NAME_LENGTH:,} characters or fewer",
+            ),
         ],
         widget=TnaTextInputWidget(),
         render_kw={"headingSize": "xs", "autocomplete": "name"},
     )
 
     email = EmailField(
-        "Email address (optional)",
+        "Email address",
         validators=[
-            Optional(),
-            Length(max=1000, message="Email must be %(max)d characters or fewer"),
+            DataRequired(message="Enter an email address"),
+            Length(
+                max=MAX_EMAIL_LENGTH,
+                message=f"Email must be {MAX_EMAIL_LENGTH:,} characters or fewer",
+            ),
             Email(
                 message="Enter an email address in the correct format, like name@example.com"
             ),
@@ -76,17 +88,23 @@ class YourViews(FlaskForm):
         validators=[
             DataRequired(message="Enter details of your enquiry"),
             # Limit the enquiry to a maximum of 1000 logical characters
-            Words(max=1000, message="Enquiry must be {max:,} words or fewer"),
+            Words(
+                max=MAX_ENQUIRY_WORDS,
+                message="Enquiry must be {max:,} words or fewer",
+            ),
             # Limit the enquiry to a maximum of 100000 raw characters to account for multi-byte characters
             Length(
-                max=100000,
-                message="Enquiry must be %(max)d characters or fewer, including emojis and non-Latin characters",
+                max=MAX_ENQUIRY_LENGTH,
+                message=f"Enquiry must be {MAX_ENQUIRY_LENGTH:,} characters or fewer, including emojis and non-Latin characters",
             ),
         ],
         widget=TnaTextareaWidget(),
         render_kw={
             "headingSize": "m",
-            "characterCount": {"max": 1000, "countType": "words"},
+            "characterCount": {
+                "max": MAX_ENQUIRY_WORDS,
+                "countType": "words",
+            },
         },
     )
 
@@ -95,8 +113,8 @@ class YourViews(FlaskForm):
         validators=[
             Optional(),
             Length(
-                max=100,
-                message="Order number or catalogue reference must be %(max)d characters or fewer",
+                max=MAX_REFERENCE_LENGTH,
+                message=f"Order number or catalogue reference must be {MAX_REFERENCE_LENGTH:,} characters or fewer",
             ),
         ],
         widget=TnaTextInputWidget(),
