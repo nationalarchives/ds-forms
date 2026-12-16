@@ -49,13 +49,6 @@ finalPage:
       details:
         process:
           templateString: |
-            {{ data | tojson }}
-        send:
-          subject: A view has been submitted (JSON dump)
-    - type: email
-      details:
-        process:
-          templateString: |
             <name>{{ data.views.details.name | escape }}</name>
             <email>{{ data.views.details.email | escape }}</email>
             <reason>{{ data.views.reason | escape }}</reason>
