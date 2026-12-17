@@ -34,7 +34,7 @@ finalPage:
   content:
     panelTitle: Enquiry submitted
     body: |
-      <p>Thank you for taking the time to make a records enquiry.</p>
+      <p>Thank you for contacting The National Archives.</p>
       <p>We are currently experiencing a high volume of enquiries. While we aim to respond within 10 working days, response times may be longer than usual. We apologise for any delay and appreciate your patience.</p>
       <p>To help us manage enquiries efficiently, please avoid submitting duplicate enquiries or sending additional information while awaiting a response.</p>
     submitAgainButtonText: Submit another enquiry
