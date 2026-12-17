@@ -29,6 +29,9 @@ startingPage:
         <small>The National Archives only records personal information, including email addresses, for the purposes provided. We will not share your details with third parties. For more information read our <a href="/terms-and-conditions/privacy-notice/">privacy policy</a>.</small>
       </p>
     submitButtonText: Submit
+  extraAssets:
+    css:
+      - make-a-records-and-research-enquiry.css
   redirectWhenComplete:
     - page: final_page
 
@@ -49,13 +52,16 @@ finalPage:
       details:
         process:
           templateString: |
-            <name>{{ data.views.details.name | escape }}</name>
-            <email>{{ data.views.details.email | escape }}</email>
+            <enquiry_id>{{ reference_number | escape }}</enquiry_id>
+            <title>{{ data.views.name.title | escape }}</title>
+            <first_name>{{ data.views.name.first_name | escape }}</first_name>
+            <last_name>{{ data.views.name.last_name | escape }}</last_name>
+            <email>{{ data.views.email | escape }}</email>
             <reason>{{ data.views.reason | escape }}</reason>
             <enquiry>{{ data.views.enquiry | escape }}</enquiry>
             <additional>{{ data.views.additional | escape }}</additional>
           html: false
         send:
           toConfigVar: FORM_YOUR_VIEWS_INBOX
-          subject: "A view has been submitted"
+          subject: "? FOI DIRECT VXGA"
     # - type: dynamics

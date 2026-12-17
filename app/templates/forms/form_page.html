@@ -11,6 +11,13 @@
   {%- set pageTitle = "Error: " ~ original_page_title -%}
 {%- endif -%}
 
+{% block head %}
+    {{ super() }}
+    {%- if content.description %}
+    <meta name="description" content="{{ content.description | striptags }}">
+    {%- endif %}
+{% endblock head %}
+
 {% block stylesheets %}
     {{ super() }}
 
