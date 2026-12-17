@@ -4,61 +4,28 @@ from tna_frontend_jinja.wtforms import (
     TnaFieldsetWidget,
     TnaSelectWidget,
     TnaTextareaWidget,
-    TnaTextInputWidget,
 )
 from wtforms import (
     EmailField,
     FormField,
     SelectChoice,
     SelectField,
-    StringField,
     TextAreaField,
 )
 from wtforms.validators import DataRequired, Email, Length, Optional
 
 from app.forms.lib.validators import Characters
+from app.forms.parts.NameForm import NameForm
 from app.lib.constants import COUNTRIES
 
-MAX_NAME_LENGTH = 1000
 MAX_EMAIL_LENGTH = 1000
 MAX_ENQUIRY_CHARACTERS = 1000
 MAX_ENQUIRY_LENGTH = 100_000
 
 
-class NameFields(FlaskForm):
-    class Meta:
-        csrf = False
-
-    first_name = StringField(
-        "First name",
-        validators=[
-            DataRequired(message="Enter your first name"),
-            Length(
-                max=MAX_NAME_LENGTH,
-                message=f"First name must be {MAX_NAME_LENGTH:,} characters or fewer",
-            ),
-        ],
-        widget=TnaTextInputWidget(),
-        render_kw={"headingSize": "xs", "autocomplete": "given-name"},
-    )
-
-    surname = StringField(
-        "Surname",
-        validators=[
-            DataRequired(message="Enter your surname"),
-            Length(
-                max=MAX_NAME_LENGTH,
-                message=f"Surname must be {MAX_NAME_LENGTH:,} characters or fewer",
-            ),
-        ],
-        widget=TnaTextInputWidget(),
-        render_kw={"headingSize": "xs", "autocomplete": "family-name"},
-    )
-
-
 class RecordsEnquiry(FlaskForm):
     name = FormField(
-        NameFields,
+        NameForm,
         label="Full name",
         widget=TnaFieldsetWidget(),
         render_kw={"headingSize": "m"},
@@ -91,6 +58,7 @@ class RecordsEnquiry(FlaskForm):
             Optional(),
             DataRequired(message="Enter your country"),
         ],
+        invalid_choice_message="Select a country",
         widget=TnaSelectWidget(),
         render_kw={"autocomplete": "country-name", "size": "m"},
     )

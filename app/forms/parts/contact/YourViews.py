@@ -17,29 +17,20 @@ from wtforms import (
 from wtforms.validators import DataRequired, Email, Length, Optional
 
 from app.forms.lib.validators import Words
+from app.forms.parts.NameForm import NameForm
 
-MAX_NAME_LENGTH = 1000
 MAX_EMAIL_LENGTH = 1000
 MAX_ENQUIRY_WORDS = 1000
 MAX_ENQUIRY_LENGTH = 100_000
 MAX_REFERENCE_LENGTH = 100
 
 
-class YourDetailsFields(FlaskForm):
-    class Meta:
-        csrf = False
-
-    name = StringField(
-        "Full name",
-        validators=[
-            DataRequired(message="Enter your full name"),
-            Length(
-                max=MAX_NAME_LENGTH,
-                message=f"Full name must be {MAX_NAME_LENGTH:,} characters or fewer",
-            ),
-        ],
-        widget=TnaTextInputWidget(),
-        render_kw={"headingSize": "xs", "autocomplete": "name"},
+class YourViews(FlaskForm):
+    name = FormField(
+        NameForm,
+        label="Full name",
+        widget=TnaFieldsetWidget(),
+        render_kw={"headingSize": "m"},
     )
 
     email = EmailField(
@@ -55,23 +46,14 @@ class YourDetailsFields(FlaskForm):
             ),
         ],
         widget=TnaEmailInputWidget(),
-        render_kw={"headingSize": "xs", "autocomplete": "email"},
-    )
-
-
-class YourViews(FlaskForm):
-    details = FormField(
-        YourDetailsFields,
-        label="Your details",
-        widget=TnaFieldsetWidget(),
-        render_kw={"headingSize": "m"},
+        render_kw={"headingSize": "m", "autocomplete": "email"},
     )
 
     reason = RadioField(
         "Reason for contact",
         choices=[
             SelectChoice("compliment", "Compliment"),
-            SelectChoice("records", "Suggestion or comment"),
+            SelectChoice("suggestion", "Suggestion or comment"),
             SelectChoice("criticism", "Criticism or concern"),
             SelectChoice("complaint", "Complaint"),
         ],
